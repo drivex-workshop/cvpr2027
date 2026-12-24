@@ -1269,6 +1269,88 @@
     .track-table td:first-child { font-weight: 900; }
     .track-table tbody tr td:first-child { border-left: 5px solid var(--cyan); }
 
+    /* Keynote speakers in the schedule */
+    .row-keynote > td:first-child { vertical-align: top; }
+
+    .slot-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0.7rem;
+      margin: 0.8rem 0 0.3rem;
+      padding: 0;
+      list-style: none;
+    }
+
+    .slot-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      height: 100%;
+      padding: 0.8rem 0.6rem;
+      border: 1px solid var(--line);
+      border-top: 4px solid var(--blue-bright);
+      border-radius: 14px;
+      background: #ffffff;
+      text-align: center;
+      transition: transform 180ms ease, box-shadow 180ms ease;
+    }
+
+    .slot-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 28px rgba(11, 34, 57, 0.14);
+    }
+
+    .slot-time { color: var(--blue); font-size: 0.8rem; font-weight: 800; }
+
+    .slot-card .person-avatar {
+      width: 76px;
+      height: 76px;
+      margin: 0.5rem 0;
+      border-radius: 50%;
+    }
+
+    .slot-name { color: var(--ink); font-weight: 800; line-height: 1.25; }
+
+    .slot-logos {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.7rem;
+      width: 100%;
+      height: 40px;
+      margin-top: auto;
+      padding-top: 0.5rem;
+    }
+
+    .slot-logos img {
+      flex: 0 1 auto;
+      min-width: 0;
+      max-width: 104px;
+      height: 26px;
+      object-fit: contain;
+    }
+
+    .slot-logos img:not(:only-child) { max-width: calc(50% - 0.35rem); }
+    .slot-logos .logo-waymo { height: 32px; }
+    .slot-logos .logo-tesla,
+    .slot-logos .logo-zoox { height: 15px; }
+
+    @media (max-width: 1023px) {
+      .slot-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 768px) {
+      .schedule-table,
+      .schedule-table tbody,
+      .schedule-table td { display: block; }
+      .schedule-table thead { display: none; }
+      .schedule-table tr { display: flex; flex-wrap: wrap; border-bottom: 1px solid var(--line); }
+      .schedule-table td { flex: 1 1 0; min-width: 0; border-bottom: 0; }
+      .schedule-table td:first-child { flex: 0 0 114px; width: 114px; }
+      .schedule-table .row-keynote td { flex: 1 0 100%; }
+      .schedule-table .row-keynote td:first-child { padding-bottom: 0; }
+    }
+
     /* Links to the DriveX main page */
     .site-nav .brand-network { padding-right: 0.35rem; }
     .site-nav .brand-edition { padding-left: 0.4rem; }
@@ -1522,23 +1604,131 @@
         </div>
 
         <div class="table-shell">
-          <table class="program-table">
+          <table class="program-table schedule-table">
             <caption class="sr-only">Tentative full-day program for the DriveX workshop at CVPR 2027</caption>
             <thead>
               <tr><th>Time</th><th>Program</th></tr>
             </thead>
             <tbody>
               <tr class="row-open"><td>08:00–08:10</td><td><span class="row-icon"><i class="fas fa-door-open" aria-hidden="true"></i></span><strong>Opening</strong> and DriveX ecosystem</td></tr>
-              <tr class="row-keynote"><td>08:10–09:30</td><td><span class="row-icon"><i class="fas fa-microphone" aria-hidden="true"></i></span><strong>Keynotes I</strong> (4 talks)</td></tr>
+              <tr class="row-keynote"><td>08:10–09:30</td><td><span class="row-icon"><i class="fas fa-microphone" aria-hidden="true"></i></span><strong>Keynotes I</strong> (4 talks)
+                <ul class="slot-grid">
+                  <li><a class="slot-card" href="https://profiles.stanford.edu/marco-pavone" target="_blank" rel="noopener noreferrer">
+                    <span class="slot-time">08:10–08:30</span>
+                    <span class="person-avatar"><span>MP</span><img src="static/img/marco_pavone.png" alt="Portrait of Marco Pavone" loading="lazy"></span>
+                    <span class="slot-name">Marco Pavone</span>
+                    <span class="slot-logos"><img src="static/logos/affiliations/stanford.svg" alt="Stanford University" class="logo-stanford"><img src="static/logos/affiliations/nvidia.png" alt="NVIDIA" class="logo-nvidia"></span>
+                  </a></li>
+                  <li><a class="slot-card" href="https://scholar.google.com/citations?hl=en&amp;user=6POeyBoAAAAJ" target="_blank" rel="noopener noreferrer">
+                    <span class="slot-time">08:30–08:50</span>
+                    <span class="person-avatar"><span>MT</span><img src="static/img/mingxing_tan.png" alt="Portrait of Mingxing Tan" loading="lazy"></span>
+                    <span class="slot-name">Mingxing Tan</span>
+                    <span class="slot-logos"><img src="static/logos/affiliations/waymo.svg" alt="Waymo" class="logo-waymo"></span>
+                  </a></li>
+                  <li><a class="slot-card" href="https://research.nvidia.com/labs/dvl/author/laura-leal-taixe/" target="_blank" rel="noopener noreferrer">
+                    <span class="slot-time">08:50–09:10</span>
+                    <span class="person-avatar"><span>LL</span><img src="static/img/laura_leal_taixe.jpg" alt="Portrait of Laura Leal-Taixé" loading="lazy"></span>
+                    <span class="slot-name">Laura Leal-Taixé</span>
+                    <span class="slot-logos"><img src="static/logos/affiliations/nvidia.png" alt="NVIDIA" class="logo-nvidia"></span>
+                  </a></li>
+                  <li><a class="slot-card" href="https://cseweb.ucsd.edu/~mkchandraker/" target="_blank" rel="noopener noreferrer">
+                    <span class="slot-time">09:10–09:30</span>
+                    <span class="person-avatar"><span>MC</span><img src="static/img/manmohan_chandraker.jpg" alt="Portrait of Manmohan Chandraker" loading="lazy"></span>
+                    <span class="slot-name">Manmohan Chandraker</span>
+                    <span class="slot-logos"><img src="static/logos/affiliations/ucsd.png" alt="UC San Diego" class="logo-ucsd"></span>
+                  </a></li>
+                </ul>
+              </td></tr>
               <tr class="row-paper"><td>09:30–10:00</td><td><span class="row-icon"><i class="fas fa-file-alt" aria-hidden="true"></i></span><strong>Paper orals I</strong> (3 talks)</td></tr>
               <tr class="row-social"><td>10:00–10:20</td><td><span class="row-icon"><i class="fas fa-coffee" aria-hidden="true"></i></span><strong>Coffee break</strong> and posters I</td></tr>
-              <tr class="row-keynote"><td>10:20–11:40</td><td><span class="row-icon"><i class="fas fa-microphone" aria-hidden="true"></i></span><strong>Keynotes II</strong> (4 talks)</td></tr>
+              <tr class="row-keynote"><td>10:20–11:40</td><td><span class="row-icon"><i class="fas fa-microphone" aria-hidden="true"></i></span><strong>Keynotes II</strong> (4 talks)
+                <ul class="slot-grid">
+                  <li><a class="slot-card" href="https://mobility-lab.seas.ucla.edu/about/" target="_blank" rel="noopener noreferrer">
+                    <span class="slot-time">10:20–10:40</span>
+                    <span class="person-avatar"><span>JM</span><img src="static/img/jiaqi_ma.jpg" alt="Portrait of Jiaqi Ma" loading="lazy"></span>
+                    <span class="slot-name">Jiaqi Ma</span>
+                    <span class="slot-logos"><img src="static/logos/affiliations/ucla.svg" alt="UCLA" class="logo-ucla"></span>
+                  </a></li>
+                  <li><a class="slot-card" href="https://profiles.stanford.edu/boris-ivanovic" target="_blank" rel="noopener noreferrer">
+                    <span class="slot-time">10:40–11:00</span>
+                    <span class="person-avatar"><span>BI</span><img src="static/img/boris_ivanovic.jpg" alt="Portrait of Boris Ivanovic" loading="lazy"></span>
+                    <span class="slot-name">Boris Ivanovic</span>
+                    <span class="slot-logos"><img src="static/logos/affiliations/stanford.svg" alt="Stanford University" class="logo-stanford"><img src="static/logos/affiliations/nvidia.png" alt="NVIDIA" class="logo-nvidia"></span>
+                  </a></li>
+                  <li><a class="slot-card" href="https://sites.google.com/view/elahe-arani" target="_blank" rel="noopener noreferrer">
+                    <span class="slot-time">11:00–11:20</span>
+                    <span class="person-avatar"><span>EA</span><img src="static/img/elahe_arani.jpg" alt="Portrait of Elahe Arani" loading="lazy"></span>
+                    <span class="slot-name">Elahe Arani</span>
+                    <span class="slot-logos"><img src="static/logos/affiliations/wayve.svg" alt="Wayve" class="logo-wayve"></span>
+                  </a></li>
+                  <li><a class="slot-card" href="https://www.philkr.net/" target="_blank" rel="noopener noreferrer">
+                    <span class="slot-time">11:20–11:40</span>
+                    <span class="person-avatar"><span>PK</span><img src="static/img/philipp_kraehenbuehl.jpg" alt="Portrait of Philipp Krähenbühl" loading="lazy"></span>
+                    <span class="slot-name">Philipp Krähenbühl</span>
+                    <span class="slot-logos"><img src="static/logos/affiliations/utaustin.svg" alt="UT Austin" class="logo-utaustin"></span>
+                  </a></li>
+                </ul>
+              </td></tr>
               <tr class="row-panel"><td>11:40–12:00</td><td><span class="row-icon"><i class="fas fa-comments" aria-hidden="true"></i></span><strong>Panel I</strong>: VLA and world models</td></tr>
               <tr class="row-social"><td>12:00–13:00</td><td><span class="row-icon"><i class="fas fa-utensils" aria-hidden="true"></i></span><strong>Lunch break</strong></td></tr>
-              <tr class="row-keynote"><td>13:00–14:20</td><td><span class="row-icon"><i class="fas fa-microphone" aria-hidden="true"></i></span><strong>Keynotes III</strong> (4 talks)</td></tr>
+              <tr class="row-keynote"><td>13:00–14:20</td><td><span class="row-icon"><i class="fas fa-microphone" aria-hidden="true"></i></span><strong>Keynotes III</strong> (4 talks)
+                <ul class="slot-grid">
+                  <li><a class="slot-card" href="https://scholar.google.com/citations?user=T04c3fwAAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer">
+                    <span class="slot-time">13:00–13:20</span>
+                    <span class="person-avatar"><span>DA</span><img src="static/img/dragomir_anguelov.jpg" alt="Portrait of Dragomir Anguelov" loading="lazy"></span>
+                    <span class="slot-name">Dragomir Anguelov</span>
+                    <span class="slot-logos"><img src="static/logos/affiliations/waymo.svg" alt="Waymo" class="logo-waymo"></span>
+                  </a></li>
+                  <li><a class="slot-card" href="https://boleizhou.github.io/" target="_blank" rel="noopener noreferrer">
+                    <span class="slot-time">13:20–13:40</span>
+                    <span class="person-avatar"><span>BZ</span><img src="static/img/bolei_zhou.jpg" alt="Portrait of Bolei Zhou" loading="lazy"></span>
+                    <span class="slot-name">Bolei Zhou</span>
+                    <span class="slot-logos"><img src="static/logos/affiliations/ucla.svg" alt="UCLA" class="logo-ucla"></span>
+                  </a></li>
+                  <li><a class="slot-card" href="https://www.utn.de/person/prof-dr-wolfram-burgard-2/" target="_blank" rel="noopener noreferrer">
+                    <span class="slot-time">13:40–14:00</span>
+                    <span class="person-avatar"><span>WB</span><img src="static/img/wolfram_burgard.jpg" alt="Portrait of Wolfram Burgard" loading="lazy"></span>
+                    <span class="slot-name">Wolfram Burgard</span>
+                    <span class="slot-logos"><img src="static/logos/affiliations/utn.svg" alt="University of Technology Nuremberg" class="logo-utn"></span>
+                  </a></li>
+                  <li><a class="slot-card" href="https://scholar.google.com/citations?hl=en&amp;user=aM3i_9oAAAAJ" target="_blank" rel="noopener noreferrer">
+                    <span class="slot-time">14:00–14:20</span>
+                    <span class="person-avatar"><span>NR</span><img src="static/images/nicholas_roy.jpeg" alt="Portrait of Nicholas Roy" loading="lazy"></span>
+                    <span class="slot-name">Nicholas Roy</span>
+                    <span class="slot-logos"><img src="static/logos/affiliations/mit.svg" alt="MIT" class="logo-mit"><img src="static/logos/affiliations/zoox.svg" alt="Zoox" class="logo-zoox"></span>
+                  </a></li>
+                </ul>
+              </td></tr>
               <tr class="row-challenge"><td>14:20–15:00</td><td><span class="row-icon"><i class="fas fa-trophy" aria-hidden="true"></i></span><strong>Challenge winner talks</strong></td></tr>
               <tr class="row-social"><td>15:00–15:30</td><td><span class="row-icon"><i class="fas fa-coffee" aria-hidden="true"></i></span><strong>Coffee</strong>, posters II, and sponsor live demos</td></tr>
-              <tr class="row-keynote"><td>15:30–16:50</td><td><span class="row-icon"><i class="fas fa-microphone" aria-hidden="true"></i></span><strong>Keynotes IV</strong> (4 talks)</td></tr>
+              <tr class="row-keynote"><td>15:30–16:50</td><td><span class="row-icon"><i class="fas fa-microphone" aria-hidden="true"></i></span><strong>Keynotes IV</strong> (4 talks)
+                <ul class="slot-grid">
+                  <li><a class="slot-card" href="https://cordeliaschmid.github.io/" target="_blank" rel="noopener noreferrer">
+                    <span class="slot-time">15:30–15:50</span>
+                    <span class="person-avatar"><span>CS</span><img src="static/img/cordelia_schmid.jpg" alt="Portrait of Cordelia Schmid" loading="lazy"></span>
+                    <span class="slot-name">Cordelia Schmid</span>
+                    <span class="slot-logos"><img src="static/logos/affiliations/inria.svg" alt="Inria" class="logo-inria"></span>
+                  </a></li>
+                  <li><a class="slot-card" href="https://www.philduan.com/" target="_blank" rel="noopener noreferrer">
+                    <span class="slot-time">15:50–16:10</span>
+                    <span class="person-avatar"><span>PD</span><img src="static/img/phil_duan.jpg" alt="Portrait of Phil Duan" loading="lazy"></span>
+                    <span class="slot-name">Phil Duan</span>
+                    <span class="slot-logos"><img src="static/logos/affiliations/tesla.svg" alt="Tesla" class="logo-tesla"></span>
+                  </a></li>
+                  <li><a class="slot-card" href="https://www.linkedin.com/in/bat-el-shlomo-eyal-81376531/" target="_blank" rel="noopener noreferrer">
+                    <span class="slot-time">16:10–16:30</span>
+                    <span class="person-avatar"><span>BS</span><img src="static/img/bat_el_shlomo_eyal.jpg" alt="Portrait of Bat El Shlomo Eyal" loading="lazy"></span>
+                    <span class="slot-name">Bat El Shlomo Eyal</span>
+                    <span class="slot-logos"><img src="static/logos/affiliations/zoox.svg" alt="Zoox" class="logo-zoox"></span>
+                  </a></li>
+                  <li><a class="slot-card" href="https://people.eecs.berkeley.edu/~trevor/" target="_blank" rel="noopener noreferrer">
+                    <span class="slot-time">16:30–16:50</span>
+                    <span class="person-avatar"><span>TD</span><img src="static/img/trevor_darrell.png" alt="Portrait of Trevor Darrell" loading="lazy"></span>
+                    <span class="slot-name">Trevor Darrell</span>
+                    <span class="slot-logos"><img src="static/logos/affiliations/berkeley.svg" alt="UC Berkeley" class="logo-berkeley"></span>
+                  </a></li>
+                </ul>
+              </td></tr>
               <tr class="row-panel"><td>16:50–17:20</td><td><span class="row-icon"><i class="fas fa-comments" aria-hidden="true"></i></span><strong>Panel II</strong>: From benchmarks to safe deployment</td></tr>
               <tr class="row-paper"><td>17:20–17:50</td><td><span class="row-icon"><i class="fas fa-file-alt" aria-hidden="true"></i></span><strong>Paper orals II</strong> (3 talks)</td></tr>
               <tr class="row-open"><td>17:50–18:00</td><td><span class="row-icon"><i class="fas fa-door-open" aria-hidden="true"></i></span><strong>Awards</strong> and closing remarks</td></tr>
@@ -1549,7 +1739,7 @@
               <li class="c-rose"><span class="fact-icon"><i class="fas fa-vote-yea" aria-hidden="true"></i></span><span><strong>Vote</strong> on contested propositions before each panel</span></li>
               <li class="c-blue"><span class="fact-icon"><i class="fas fa-question-circle" aria-hidden="true"></i></span><span><strong>Ask</strong> from the room or the online queue</span></li>
               <li class="c-teal"><span class="fact-icon"><i class="fas fa-video" aria-hidden="true"></i></span><span><strong>Watch</strong> talks on <a href="https://www.youtube.com/@MobilityUCLA" target="_blank" rel="noopener noreferrer">YouTube</a>, with speaker permission</span></li>
-              <li class="c-gold"><span class="fact-icon"><i class="fas fa-hourglass-half" aria-hidden="true"></i></span><span><strong>Tentative:</strong> speaker order and room follow once CVPR confirms the date</span></li>
+              <li class="c-gold"><span class="fact-icon"><i class="fas fa-hourglass-half" aria-hidden="true"></i></span><span><strong>Tentative:</strong> speaker order may change; room follows once CVPR confirms the date</span></li>
             </ul>
       </div>
     </section>
@@ -1574,7 +1764,7 @@
             <div><p class="person-name">Marco Pavone</p><p class="person-affiliation">Stanford University and NVIDIA</p><span class="invited-tag confirmed-tag"><i class="fas fa-check-circle" aria-hidden="true"></i> Confirmed</span></div>
           </a>
           <a class="person-card" href="https://scholar.google.com/citations?user=T04c3fwAAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer">
-            <div class="person-avatar"><span>DA</span><img src="https://scholar.googleusercontent.com/citations?view_op=view_photo&amp;user=T04c3fwAAAAJ&amp;citpid=8" alt="Portrait of Dragomir Anguelov" loading="lazy"></div>
+            <div class="person-avatar"><span>DA</span><img src="static/img/dragomir_anguelov.jpg" alt="Portrait of Dragomir Anguelov" loading="lazy"></div>
             <div><p class="person-name">Dragomir Anguelov</p><p class="person-affiliation">Waymo</p><span class="invited-tag confirmed-tag"><i class="fas fa-check-circle" aria-hidden="true"></i> Confirmed</span></div>
           </a>
           <a class="person-card" href="https://www.utn.de/person/prof-dr-wolfram-burgard-2/" target="_blank" rel="noopener noreferrer">
@@ -1586,11 +1776,11 @@
             <div><p class="person-name">Mingxing Tan</p><p class="person-affiliation">Waymo</p><span class="invited-tag confirmed-tag"><i class="fas fa-check-circle" aria-hidden="true"></i> Confirmed</span></div>
           </a>
           <a class="person-card" href="https://boleizhou.github.io/" target="_blank" rel="noopener noreferrer">
-            <div class="person-avatar"><span>BZ</span><img src="https://compmed.ucla.edu/sites/default/files/styles/img_fluid/public/2023-07/Bolei%20Zhou%20%281%29.jpeg?itok=zaktZ7t9" alt="Portrait of Bolei Zhou" loading="lazy"></div>
+            <div class="person-avatar"><span>BZ</span><img src="static/img/bolei_zhou.jpg" alt="Portrait of Bolei Zhou" loading="lazy"></div>
             <div><p class="person-name">Bolei Zhou</p><p class="person-affiliation">UCLA</p><span class="invited-tag confirmed-tag"><i class="fas fa-check-circle" aria-hidden="true"></i> Confirmed</span></div>
           </a>
           <a class="person-card" href="https://cseweb.ucsd.edu/~mkchandraker/" target="_blank" rel="noopener noreferrer">
-            <div class="person-avatar"><span>MC</span><img src="http://fg2023.ieee-biometrics.org/assets/images/organizers/cropped-manmohan-chandraker.jpeg" alt="Portrait of Manmohan Chandraker" loading="lazy"></div>
+            <div class="person-avatar"><span>MC</span><img src="static/img/manmohan_chandraker.jpg" alt="Portrait of Manmohan Chandraker" loading="lazy"></div>
             <div><p class="person-name">Manmohan Chandraker</p><p class="person-affiliation">UC San Diego</p><span class="invited-tag confirmed-tag"><i class="fas fa-check-circle" aria-hidden="true"></i> Confirmed</span></div>
           </a>
           <a class="person-card" href="https://research.nvidia.com/labs/dvl/author/laura-leal-taixe/" target="_blank" rel="noopener noreferrer">
@@ -1602,7 +1792,7 @@
             <div><p class="person-name">Jiaqi Ma</p><p class="person-affiliation">UCLA</p><span class="invited-tag confirmed-tag"><i class="fas fa-check-circle" aria-hidden="true"></i> Confirmed</span></div>
           </a>
           <a class="person-card" href="https://cordeliaschmid.github.io/" target="_blank" rel="noopener noreferrer">
-            <div class="person-avatar"><span>CS</span><img src="https://awards.acm.org/binaries/content/gallery/acm/awards/photo/s/schmid_3213623" alt="Portrait of Cordelia Schmid" loading="lazy"></div>
+            <div class="person-avatar"><span>CS</span><img src="static/img/cordelia_schmid.jpg" alt="Portrait of Cordelia Schmid" loading="lazy"></div>
             <div><p class="person-name">Cordelia Schmid</p><p class="person-affiliation">Inria</p><span class="invited-tag confirmed-tag"><i class="fas fa-check-circle" aria-hidden="true"></i> Confirmed</span></div>
           </a>
           <a class="person-card" href="https://scholar.google.com/citations?hl=en&amp;user=aM3i_9oAAAAJ" target="_blank" rel="noopener noreferrer">
@@ -1610,11 +1800,11 @@
             <div><p class="person-name">Nicholas Roy</p><p class="person-affiliation">MIT and Zoox</p><span class="invited-tag confirmed-tag"><i class="fas fa-check-circle" aria-hidden="true"></i> Confirmed</span></div>
           </a>
           <a class="person-card" href="https://profiles.stanford.edu/boris-ivanovic" target="_blank" rel="noopener noreferrer">
-            <div class="person-avatar"><span>BI</span><img src="https://www.borisivanovic.com/img/profile.jpg" alt="Portrait of Boris Ivanovic" loading="lazy"></div>
+            <div class="person-avatar"><span>BI</span><img src="static/img/boris_ivanovic.jpg" alt="Portrait of Boris Ivanovic" loading="lazy"></div>
             <div><p class="person-name">Boris Ivanovic</p><p class="person-affiliation">Stanford University and NVIDIA</p><span class="invited-tag confirmed-tag"><i class="fas fa-check-circle" aria-hidden="true"></i> Confirmed</span></div>
           </a>
           <a class="person-card" href="https://www.philduan.com/" target="_blank" rel="noopener noreferrer">
-            <div class="person-avatar"><span>PD</span><img src="https://images.squarespace-cdn.com/content/v1/6511a53838c0f658bdc53e19/213f49e0-b606-4d8b-b6c6-25823a5d7369/PhilDuan.jpg?format=1500w" alt="Portrait of Phil Duan" loading="lazy"></div>
+            <div class="person-avatar"><span>PD</span><img src="static/img/phil_duan.jpg" alt="Portrait of Phil Duan" loading="lazy"></div>
             <div><p class="person-name">Phil Duan</p><p class="person-affiliation">Tesla</p><span class="invited-tag confirmed-tag"><i class="fas fa-check-circle" aria-hidden="true"></i> Confirmed</span></div>
           </a>
           <a class="person-card" href="https://sites.google.com/view/elahe-arani" target="_blank" rel="noopener noreferrer">
