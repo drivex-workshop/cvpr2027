@@ -1035,6 +1035,312 @@
 
     .pc-list a { color: var(--ink); font-weight: 700; }
     .pc-list span { color: var(--muted); font-size: 0.85rem; }
+    /* Scannable content: colour accents, chips, fact lists */
+    .c-blue { --c: #1f6fb2; --c-bg: #e6f1fb; }
+    .c-teal { --c: #0b7a7a; --c-bg: #ddf6f3; }
+    .c-gold { --c: #946200; --c-bg: #fdf1d7; }
+    .c-rose { --c: #a83a72; --c-bg: #fae8f1; }
+    .c-green { --c: #25794f; --c-bg: #e1f4ea; }
+    .c-violet { --c: #6546b5; --c-bg: #eee9fb; }
+
+    mark {
+      padding: 0 0.15em;
+      border-radius: 3px;
+      color: var(--ink);
+      background: linear-gradient(transparent 52%, rgba(242, 184, 75, 0.5) 52%);
+      font-weight: 700;
+    }
+
+    .u {
+      font-weight: 700;
+      text-decoration: underline;
+      text-decoration-color: var(--cyan);
+      text-decoration-thickness: 3px;
+      text-underline-offset: 4px;
+    }
+
+    .chip-list,
+    .stat-strip,
+    .fact-list,
+    .award-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .chip-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.45rem 0.85rem;
+      border: 1.5px solid var(--c);
+      border-radius: 999px;
+      color: var(--c);
+      background: var(--c-bg);
+      font-size: 0.9rem;
+      font-weight: 700;
+      line-height: 1.35;
+    }
+
+    .chip b { font-weight: 900; }
+    .chip.is-solid { color: #ffffff; background: var(--blue); border-color: var(--blue); }
+
+    .stat-strip {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 0.8rem;
+      margin-bottom: 2.2rem;
+    }
+
+    .stat-strip li {
+      padding: 1rem 0.6rem;
+      border: 1px solid var(--line);
+      border-top: 4px solid var(--c);
+      border-radius: 14px;
+      background: var(--c-bg);
+      color: var(--c);
+      text-align: center;
+    }
+
+    .stat-strip strong {
+      display: block;
+      color: var(--ink);
+      font-size: 2rem;
+      font-weight: 900;
+      line-height: 1.2;
+    }
+
+    .stat-strip span { font-size: 0.84rem; font-weight: 700; }
+
+    .block-title {
+      margin: 0 0 0.9rem;
+      color: var(--ink);
+      font-size: 1.15rem;
+      font-weight: 800;
+    }
+
+    .fact-list li {
+      --c: var(--blue-bright);
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      line-height: 1.45;
+    }
+
+    .fact-list li.c-blue { --c: #1f6fb2; }
+    .fact-list li.c-teal { --c: #0b7a7a; }
+    .fact-list li.c-gold { --c: #946200; }
+    .fact-list li.c-rose { --c: #a83a72; }
+    .fact-list li.c-green { --c: #25794f; }
+    .fact-list li.c-violet { --c: #6546b5; }
+    .fact-list strong { color: var(--ink); }
+    .fact-list li + li { margin-top: 0.7rem; }
+
+    .fact-icon {
+      display: grid;
+      flex: 0 0 36px;
+      place-items: center;
+      height: 36px;
+      border-radius: 10px;
+      color: var(--c);
+      background: var(--c-bg, var(--wash-2));
+    }
+
+    .fact-list.is-cards li {
+      padding: 0.8rem 1rem;
+      border: 1px solid var(--line);
+      border-left: 5px solid var(--c);
+      border-radius: 14px;
+      background: #ffffff;
+      font-size: 1rem;
+    }
+
+    .fact-list.is-row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.7rem;
+      margin-top: 1.2rem;
+    }
+
+    .fact-list.is-row li + li { margin-top: 0; }
+
+    .ecosystem-link { margin-top: 1rem; font-weight: 700; }
+    .ecosystem-link a { text-decoration: underline; text-underline-offset: 3px; }
+
+    .outcome-card { border-top: 5px solid var(--gold); }
+
+    .outcome-card .question-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      counter-reset: q;
+    }
+
+    .question-list li {
+      position: relative;
+      min-height: 28px;
+      padding-left: 40px;
+      line-height: 1.6;
+      counter-increment: q;
+    }
+
+    .question-list li::before {
+      content: counter(q);
+      position: absolute;
+      top: 0;
+      left: 0;
+      display: grid;
+      place-items: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      color: #ffffff;
+      background: var(--blue);
+      font-size: 0.8rem;
+      font-weight: 800;
+    }
+
+    .topic-card { border-left: 5px solid var(--t, #1f6fb2); }
+    .topic-card i,
+    .topic-card svg { color: var(--t, #1f6fb2); font-size: 1.35rem; }
+    .topic-card strong { font-size: 1.05rem; }
+    .topic-card span { color: var(--muted); font-size: 0.9rem; }
+    .topic-card:nth-child(5n + 2) { --t: #0b7a7a; }
+    .topic-card:nth-child(5n + 3) { --t: #6546b5; }
+    .topic-card:nth-child(5n + 4) { --t: #946200; }
+    .topic-card:nth-child(5n + 5) { --t: #a83a72; }
+
+    .row-icon {
+      display: inline-block;
+      width: 1.9rem;
+      color: var(--blue);
+    }
+
+    .person-card:has(.confirmed-tag) { border-top: 4px solid var(--blue); }
+    .person-card:has(.pending-tag) { border-top: 4px solid var(--gold); }
+    .invited-tag.pending-tag { color: #946200; background: #fdf1d7; }
+
+    .track-box {
+      margin-bottom: 1rem;
+      padding: 1.1rem 1.2rem;
+      border: 1px solid var(--line);
+      border-left: 5px solid var(--c);
+      border-radius: 14px;
+    }
+
+    .track-box .track-label { color: var(--c); background: var(--c-bg); }
+    .paper-card .track-box ul { margin: 0; padding: 0; }
+    .paper-card .fact-list { margin: 0; padding: 0; }
+
+    .date-row.is-deadline {
+      margin: 0 -0.7rem;
+      padding: 0.72rem 0.7rem;
+      border-left: 4px solid var(--gold);
+      border-radius: 8px;
+      background: #fdf1d7;
+    }
+
+    .date-row.is-deadline dd { color: var(--ink); font-weight: 800; }
+
+    .award-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin: 0.8rem 0 0.7rem;
+    }
+
+    .award-list li {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.45rem 0.85rem;
+      border: 1.5px solid var(--gold);
+      border-radius: 999px;
+      color: var(--gold);
+      font-weight: 800;
+    }
+
+    .track-table td:first-child { font-weight: 900; }
+    .track-table tbody tr td:first-child { border-left: 5px solid var(--cyan); }
+
+    /* Links to the DriveX main page */
+    .site-nav .brand-network { padding-right: 0.35rem; }
+    .site-nav .brand-edition { padding-left: 0.4rem; }
+    .site-nav .nav-network { color: var(--cyan); white-space: nowrap; }
+
+    .site-nav .navbar-burger {
+      border: 0;
+      background: transparent;
+    }
+
+    .drivex-hero { grid-template-columns: minmax(0, 1fr); }
+
+    @media (min-width: 1024px) and (max-width: 1499px) {
+      .site-nav .brand-copy span { display: none; }
+    }
+
+    @media (min-width: 1024px) and (max-width: 1215px) {
+      .site-nav .nav-network { display: none; }
+    }
+
+    .hero-network {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.6rem 1.2rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-network .hero-logo-img { margin-bottom: 0; }
+
+    .hero-network span {
+      color: var(--cyan);
+      font-weight: 700;
+      text-decoration: underline;
+      text-underline-offset: 5px;
+    }
+
+    .hero-network:hover span { color: #ffffff; }
+    .hero-kicker { display: flex; width: fit-content; }
+    .hero-subtitle strong { color: var(--gold); }
+    .hero-pillar { border-top: 3px solid var(--cyan); }
+    .hero-pillar i,
+    .hero-pillar svg { margin-bottom: 0.5rem; color: var(--cyan); font-size: 1.3rem; }
+
+    /* Dot grid: above section backgrounds, below all content */
+    .dot-canvas {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    .content-wrap,
+    .footer-inner { position: relative; z-index: 1; }
+
+    @media (max-width: 1023px) {
+      .stat-strip { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 768px) {
+      .fact-list.is-row { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 520px) {
+      .stat-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .site-nav .brand-copy span { display: none; }
+      .hero-title { font-size: clamp(2.4rem, 13vw, 4rem); }
+      .hero-pillar { min-height: 0; }
+      .table-shell:has(.track-table) { overflow-x: auto; }
+    }
   </style>
 </head>
 
@@ -1042,13 +1348,13 @@
   <nav class="navbar site-nav" role="navigation" aria-label="Main navigation">
     <div class="container is-max-widescreen">
       <div class="navbar-brand">
-        <a class="navbar-item" href="#top" aria-label="DriveX CVPR 2027 home">
-          <span class="brand-lockup">
-            <img class="brand-logo-img" src="static/img/drivex_logo_white.png" alt="DriveX">
-            <span class="brand-copy">
-              <strong>@ CVPR 2027</strong>
-              <span>Foundation models × autonomous driving</span>
-            </span>
+        <a class="navbar-item brand-network" href="https://drivex.network/" target="_blank" rel="noopener noreferrer" aria-label="DriveX main page (drivex.network)" title="DriveX main page">
+          <img class="brand-logo-img" src="static/img/drivex_logo_white.png" alt="DriveX">
+        </a>
+        <a class="navbar-item brand-edition" href="#top" aria-label="DriveX CVPR 2027 home">
+          <span class="brand-copy">
+            <strong>@ CVPR 2027</strong>
+            <span>Foundation models × autonomous driving</span>
           </span>
         </a>
         <button class="navbar-burger" aria-label="Open navigation menu" aria-expanded="false" data-target="main-menu">
@@ -1067,6 +1373,7 @@
           <a class="navbar-item" href="#paper-track">Papers</a>
           <a class="navbar-item" href="#challenges">Challenge</a>
           <a class="navbar-item" href="#organizers">Organizers</a>
+          <a class="navbar-item nav-network" href="https://drivex.network/" target="_blank" rel="noopener noreferrer">drivex.network&nbsp;<i class="fas fa-external-link-alt" aria-hidden="true"></i></a>
         </div>
       </div>
     </div>
@@ -1074,14 +1381,17 @@
 
   <header id="top" class="drivex-hero">
     <div class="hero-inner">
-      <img class="hero-logo-img" src="static/img/drivex_logo_white.png" alt="DriveX">
+      <a class="hero-network" href="https://drivex.network/" target="_blank" rel="noopener noreferrer" aria-label="DriveX main page (drivex.network)">
+        <img class="hero-logo-img" src="static/img/drivex_logo_white.png" alt="DriveX">
+        <span>drivex.network <i class="fas fa-external-link-alt" aria-hidden="true"></i></span>
+      </a>
       <div class="hero-kicker">
         <span class="dot" aria-hidden="true"></span>
         9th DriveX Workshop · IEEE/CVF CVPR 2027
       </div>
       <h1 class="hero-title">Foundation Models for <span>Autonomous Driving</span></h1>
       <p class="hero-subtitle">
-        A full-day CVPR forum on vision-language-action models, world models, 3D/4D spatial intelligence, cooperative autonomy, and safe deployment, with keynotes, panels, papers, live demos, and the eight-track DriveX Grand Challenge.
+        Keynotes, panels, papers, live demos, and the <strong>eight-track Grand Challenge</strong>.
       </p>
 
       <div class="hero-meta" aria-label="Workshop details">
@@ -1098,20 +1408,22 @@
 
       <div class="hero-pillars" aria-label="Workshop focus areas">
         <div class="hero-pillar">
-          <strong>VLA Models and World Models</strong>
-          <span>Reasoning, generative simulation, and closed-loop planning for driving.</span>
+          <i class="fas fa-brain" aria-hidden="true"></i><strong>VLA and World Models</strong>
+          <span>Reasoning · simulation · closed-loop planning</span>
         </div>
         <div class="hero-pillar">
-          <strong>Spatial and Cooperative Intelligence</strong>
-          <span>3D/4D scene understanding and multi-agent V2X autonomy.</span>
+          <i class="fas fa-broadcast-tower" aria-hidden="true"></i><strong>Spatial and Cooperative Intelligence</strong>
+          <span>3D/4D scene understanding · V2X autonomy</span>
         </div>
         <div class="hero-pillar">
-          <strong>Trustworthy Deployment</strong>
-          <span>Safety, robustness, efficiency, and open benchmarks.</span>
+          <i class="fas fa-shield-alt" aria-hidden="true"></i><strong>Trustworthy Deployment</strong>
+          <span>Safety · robustness · efficiency · benchmarks</span>
         </div>
       </div>
     </div>
   </header>
+
+  <canvas class="dot-canvas" data-dot-canvas aria-hidden="true"></canvas>
 
   <main>
     <section id="introduction" class="section-shell is-white">
@@ -1121,32 +1433,42 @@
             <div class="eyebrow">Workshop vision</div>
             <h2 class="section-title">Grounded, verifiable, and deployable embodied AI</h2>
           </div>
-          <p class="section-lead">
-            DriveX@CVPR 2027 brings together the computer vision, robotics, and autonomous-driving communities to discuss foundation models for autonomous driving.
-          </p>
+          <ul class="chip-list">
+            <li class="chip c-blue"><i class="fas fa-eye" aria-hidden="true"></i><span>Computer vision</span></li>
+            <li class="chip c-teal"><i class="fas fa-robot" aria-hidden="true"></i><span>Robotics</span></li>
+            <li class="chip c-gold"><i class="fas fa-car" aria-hidden="true"></i><span>Autonomous driving</span></li>
+          </ul>
         </div>
+
+        <ul class="stat-strip" aria-label="Program at a glance">
+          <li class="c-blue"><i class="fas fa-microphone" aria-hidden="true"></i><strong>16</strong><span>Keynotes</span></li>
+          <li class="c-rose"><i class="fas fa-comments" aria-hidden="true"></i><strong>2</strong><span>Interactive panels</span></li>
+          <li class="c-green"><i class="fas fa-file-alt" aria-hidden="true"></i><strong>6</strong><span>Paper orals</span></li>
+          <li class="c-teal"><i class="fas fa-images" aria-hidden="true"></i><strong>2</strong><span>Poster sessions</span></li>
+          <li class="c-gold"><i class="fas fa-flag-checkered" aria-hidden="true"></i><strong>8</strong><span>Challenge tracks</span></li>
+          <li class="c-violet"><i class="fas fa-trophy" aria-hidden="true"></i><strong>3</strong><span>Paper awards</span></li>
+        </ul>
 
         <div class="intro-grid">
           <div class="intro-copy">
-            <p>
-              Autonomous driving is a large-scale embodied-AI problem: an agent must perceive, predict, reason, and act in uncertain 3D environments under strict safety and real-time constraints. Foundation models are shifting the field from isolated perception tasks toward unified systems that connect vision, language, geometry, time, and action. Driving Vision-Language-Action (VLA) models now couple reasoning with trajectory generation, generative world models have matured into action-conditioned simulators for closed-loop evaluation, and cooperative autonomy is moving toward shared world models.
-            </p>
-            <p>
-              The 9th edition of the DriveX series asks how learned representations can stay spatially and temporally grounded, how world models should support closed-loop planning and evaluation, how vehicles and infrastructure can share complementary evidence, and how reasoning, uncertainty, and efficiency make these systems trustworthy and deployable.
-            </p>
-            <p>
-              The full-day program features keynotes from academia and industry, two interactive panels with all invited speakers, archival and non-archival paper tracks, poster sessions with live demos presented by our sponsors, and the eight-track DriveX Grand Challenge. DriveX is part of the <a href="https://drivex.network" target="_blank" rel="noopener noreferrer">DriveX ecosystem</a>.
-            </p>
+            <h3 class="block-title">What is changing</h3>
+            <ul class="fact-list is-cards">
+              <li class="c-blue"><span class="fact-icon"><i class="fas fa-brain" aria-hidden="true"></i></span><span><strong>VLA models</strong> now couple <mark>reasoning</mark> with <mark>trajectory generation</mark></span></li>
+              <li class="c-teal"><span class="fact-icon"><i class="fas fa-globe" aria-hidden="true"></i></span><span><strong>World models</strong> become <mark>action-conditioned simulators</mark> for closed-loop evaluation</span></li>
+              <li class="c-gold"><span class="fact-icon"><i class="fas fa-broadcast-tower" aria-hidden="true"></i></span><span><strong>Vehicles and infrastructure</strong> move toward <mark>shared world models</mark></span></li>
+              <li class="c-rose"><span class="fact-icon"><i class="fas fa-shield-alt" aria-hidden="true"></i></span><span><strong>Deployment</strong> needs grounding, uncertainty, and <mark>real-time efficiency</mark></span></li>
+            </ul>
+            <p class="ecosystem-link"><i class="fas fa-project-diagram" aria-hidden="true"></i> Part of the <a href="https://drivex.network/" target="_blank" rel="noopener noreferrer">DriveX ecosystem</a></p>
           </div>
           <aside class="outcome-card" aria-label="Workshop objectives">
-            <h3>Open questions for 2027</h3>
-            <ul>
-              <li>Do driving VLAs need explicit language reasoning?</li>
-              <li>Can generative world models replace log replay for safety validation?</li>
-              <li>How should vehicles and infrastructure share learned representations?</li>
-              <li>How do we make foundation models efficient and verifiable on the vehicle?</li>
-              <li>Which benchmarks reveal where current models fail?</li>
-            </ul>
+            <h3><i class="fas fa-question-circle" aria-hidden="true"></i> Open questions for 2027</h3>
+            <ol class="question-list">
+              <li>Do VLAs need <span class="u">explicit language reasoning</span>?</li>
+              <li>Can world models <span class="u">replace log replay</span> for safety validation?</li>
+              <li>How should vehicles and infrastructure <span class="u">share representations</span>?</li>
+              <li>How do we make models <span class="u">efficient and verifiable</span> on the vehicle?</li>
+              <li>Which benchmarks <span class="u">reveal failures</span>?</li>
+            </ol>
           </aside>
         </div>
       </div>
@@ -1159,22 +1481,26 @@
             <div class="eyebrow">Call for participation</div>
             <h2 class="section-title">Topics of interest</h2>
           </div>
-          <p class="section-lead">
-            We welcome research spanning algorithms, systems, datasets, evaluation, and real-world deployment at the intersection of foundation models and autonomous driving.
-          </p>
+          <ul class="chip-list">
+            <li class="chip c-blue"><i class="fas fa-code" aria-hidden="true"></i><span>Algorithms</span></li>
+            <li class="chip c-teal"><i class="fas fa-layer-group" aria-hidden="true"></i><span>Systems</span></li>
+            <li class="chip c-green"><i class="fas fa-database" aria-hidden="true"></i><span>Datasets</span></li>
+            <li class="chip c-violet"><i class="fas fa-chart-line" aria-hidden="true"></i><span>Evaluation</span></li>
+            <li class="chip c-gold"><i class="fas fa-road" aria-hidden="true"></i><span>Real-world deployment</span></li>
+          </ul>
         </div>
 
         <div class="topic-grid">
-          <div class="topic-card"><i class="fas fa-language" aria-hidden="true"></i><strong>Vision-Language-Action models and reasoning for driving</strong></div>
-          <div class="topic-card"><i class="fas fa-globe" aria-hidden="true"></i><strong>World models and generative closed-loop simulation</strong></div>
-          <div class="topic-card"><i class="fas fa-cubes" aria-hidden="true"></i><strong>3D/4D spatial intelligence and reconstruction</strong></div>
-          <div class="topic-card"><i class="fas fa-broadcast-tower" aria-hidden="true"></i><strong>Multi-agent and V2X cooperative autonomy</strong></div>
-          <div class="topic-card"><i class="fas fa-random" aria-hidden="true"></i><strong>Long-tail reasoning, robustness, and uncertainty</strong></div>
-          <div class="topic-card"><i class="fas fa-shield-alt" aria-hidden="true"></i><strong>Safety, verification, and closed-loop evaluation</strong></div>
-          <div class="topic-card"><i class="fas fa-microchip" aria-hidden="true"></i><strong>Efficient on-vehicle deployment of foundation models</strong></div>
-          <div class="topic-card"><i class="fas fa-sync-alt" aria-hidden="true"></i><strong>Sim-to-real transfer and synthetic data</strong></div>
-          <div class="topic-card"><i class="fas fa-chart-line" aria-hidden="true"></i><strong>Datasets, benchmarks, and agentic data curation</strong></div>
-          <div class="topic-card"><i class="fas fa-comments" aria-hidden="true"></i><strong>Language-conditioned human–AV interaction</strong></div>
+          <div class="topic-card"><i class="fas fa-language" aria-hidden="true"></i><strong>VLA models</strong><span>Vision-language-action and reasoning</span></div>
+          <div class="topic-card"><i class="fas fa-globe" aria-hidden="true"></i><strong>World models</strong><span>Generative closed-loop simulation</span></div>
+          <div class="topic-card"><i class="fas fa-cubes" aria-hidden="true"></i><strong>3D/4D spatial intelligence</strong><span>Scene understanding and reconstruction</span></div>
+          <div class="topic-card"><i class="fas fa-broadcast-tower" aria-hidden="true"></i><strong>Cooperative autonomy</strong><span>Multi-agent and V2X</span></div>
+          <div class="topic-card"><i class="fas fa-random" aria-hidden="true"></i><strong>Long-tail reasoning</strong><span>Robustness and uncertainty</span></div>
+          <div class="topic-card"><i class="fas fa-shield-alt" aria-hidden="true"></i><strong>Safety and verification</strong><span>Closed-loop evaluation</span></div>
+          <div class="topic-card"><i class="fas fa-microchip" aria-hidden="true"></i><strong>On-vehicle deployment</strong><span>Efficient foundation models</span></div>
+          <div class="topic-card"><i class="fas fa-sync-alt" aria-hidden="true"></i><strong>Sim-to-real transfer</strong><span>Synthetic data</span></div>
+          <div class="topic-card"><i class="fas fa-chart-line" aria-hidden="true"></i><strong>Datasets and benchmarks</strong><span>Agentic data curation</span></div>
+          <div class="topic-card"><i class="fas fa-comments" aria-hidden="true"></i><strong>Human–AV interaction</strong><span>Language-conditioned</span></div>
         </div>
       </div>
     </section>
@@ -1186,9 +1512,13 @@
             <div class="eyebrow">Full-day program</div>
             <h2 class="section-title">Tentative schedule</h2>
           </div>
-          <p class="section-lead">
-            Sixteen keynotes, two interactive panels, six paper orals, two poster sessions with live demos, and challenge winner talks. The final speaker order and room will be announced once CVPR confirms the workshop date.
-          </p>
+          <ul class="chip-list">
+            <li class="chip c-blue"><i class="fas fa-microphone" aria-hidden="true"></i><span><b>16</b> keynotes</span></li>
+            <li class="chip c-rose"><i class="fas fa-comments" aria-hidden="true"></i><span><b>2</b> panels</span></li>
+            <li class="chip c-green"><i class="fas fa-file-alt" aria-hidden="true"></i><span><b>6</b> paper orals</span></li>
+            <li class="chip c-teal"><i class="fas fa-images" aria-hidden="true"></i><span><b>2</b> poster sessions + live demos</span></li>
+            <li class="chip c-gold"><i class="fas fa-trophy" aria-hidden="true"></i><span>Challenge winner talks</span></li>
+          </ul>
         </div>
 
         <div class="table-shell">
@@ -1198,24 +1528,29 @@
               <tr><th>Time</th><th>Program</th></tr>
             </thead>
             <tbody>
-              <tr class="row-open"><td>08:00–08:10</td><td>Opening and DriveX ecosystem</td></tr>
-              <tr class="row-keynote"><td>08:10–09:30</td><td>Keynotes I (4 talks)</td></tr>
-              <tr class="row-paper"><td>09:30–10:00</td><td>Paper orals I (3 talks)</td></tr>
-              <tr class="row-social"><td>10:00–10:20</td><td>Coffee break and posters I</td></tr>
-              <tr class="row-keynote"><td>10:20–11:40</td><td>Keynotes II (4 talks)</td></tr>
-              <tr class="row-panel"><td>11:40–12:00</td><td>Panel I: VLA and world models</td></tr>
-              <tr class="row-social"><td>12:00–13:00</td><td>Lunch break</td></tr>
-              <tr class="row-keynote"><td>13:00–14:20</td><td>Keynotes III (4 talks)</td></tr>
-              <tr class="row-challenge"><td>14:20–15:00</td><td>Challenge winner talks</td></tr>
-              <tr class="row-social"><td>15:00–15:30</td><td>Coffee, posters II, and sponsor live demos</td></tr>
-              <tr class="row-keynote"><td>15:30–16:50</td><td>Keynotes IV (4 talks)</td></tr>
-              <tr class="row-panel"><td>16:50–17:20</td><td>Panel II: From benchmarks to safe deployment</td></tr>
-              <tr class="row-paper"><td>17:20–17:50</td><td>Paper orals II (3 talks)</td></tr>
-              <tr class="row-open"><td>17:50–18:00</td><td>Awards and closing remarks</td></tr>
+              <tr class="row-open"><td>08:00–08:10</td><td><span class="row-icon"><i class="fas fa-door-open" aria-hidden="true"></i></span><strong>Opening</strong> and DriveX ecosystem</td></tr>
+              <tr class="row-keynote"><td>08:10–09:30</td><td><span class="row-icon"><i class="fas fa-microphone" aria-hidden="true"></i></span><strong>Keynotes I</strong> (4 talks)</td></tr>
+              <tr class="row-paper"><td>09:30–10:00</td><td><span class="row-icon"><i class="fas fa-file-alt" aria-hidden="true"></i></span><strong>Paper orals I</strong> (3 talks)</td></tr>
+              <tr class="row-social"><td>10:00–10:20</td><td><span class="row-icon"><i class="fas fa-coffee" aria-hidden="true"></i></span><strong>Coffee break</strong> and posters I</td></tr>
+              <tr class="row-keynote"><td>10:20–11:40</td><td><span class="row-icon"><i class="fas fa-microphone" aria-hidden="true"></i></span><strong>Keynotes II</strong> (4 talks)</td></tr>
+              <tr class="row-panel"><td>11:40–12:00</td><td><span class="row-icon"><i class="fas fa-comments" aria-hidden="true"></i></span><strong>Panel I</strong>: VLA and world models</td></tr>
+              <tr class="row-social"><td>12:00–13:00</td><td><span class="row-icon"><i class="fas fa-utensils" aria-hidden="true"></i></span><strong>Lunch break</strong></td></tr>
+              <tr class="row-keynote"><td>13:00–14:20</td><td><span class="row-icon"><i class="fas fa-microphone" aria-hidden="true"></i></span><strong>Keynotes III</strong> (4 talks)</td></tr>
+              <tr class="row-challenge"><td>14:20–15:00</td><td><span class="row-icon"><i class="fas fa-trophy" aria-hidden="true"></i></span><strong>Challenge winner talks</strong></td></tr>
+              <tr class="row-social"><td>15:00–15:30</td><td><span class="row-icon"><i class="fas fa-coffee" aria-hidden="true"></i></span><strong>Coffee</strong>, posters II, and sponsor live demos</td></tr>
+              <tr class="row-keynote"><td>15:30–16:50</td><td><span class="row-icon"><i class="fas fa-microphone" aria-hidden="true"></i></span><strong>Keynotes IV</strong> (4 talks)</td></tr>
+              <tr class="row-panel"><td>16:50–17:20</td><td><span class="row-icon"><i class="fas fa-comments" aria-hidden="true"></i></span><strong>Panel II</strong>: From benchmarks to safe deployment</td></tr>
+              <tr class="row-paper"><td>17:20–17:50</td><td><span class="row-icon"><i class="fas fa-file-alt" aria-hidden="true"></i></span><strong>Paper orals II</strong> (3 talks)</td></tr>
+              <tr class="row-open"><td>17:50–18:00</td><td><span class="row-icon"><i class="fas fa-door-open" aria-hidden="true"></i></span><strong>Awards</strong> and closing remarks</td></tr>
             </tbody>
           </table>
         </div>
-        <p class="schedule-note"><i class="fas fa-info-circle" aria-hidden="true"></i><span>Panels are interactive: the audience votes on contested propositions before each panel, and moderators take questions from the room and an online queue. All talks are recorded via the CVPR Zoom room and, with the speakers' permission, published on <a href="https://www.youtube.com/@MobilityUCLA" target="_blank" rel="noopener noreferrer">YouTube</a>. The schedule is tentative and subject to the final CVPR program.</span></p>
+        <ul class="fact-list is-cards is-row">
+              <li class="c-rose"><span class="fact-icon"><i class="fas fa-vote-yea" aria-hidden="true"></i></span><span><strong>Vote</strong> on contested propositions before each panel</span></li>
+              <li class="c-blue"><span class="fact-icon"><i class="fas fa-question-circle" aria-hidden="true"></i></span><span><strong>Ask</strong> from the room or the online queue</span></li>
+              <li class="c-teal"><span class="fact-icon"><i class="fas fa-video" aria-hidden="true"></i></span><span><strong>Watch</strong> talks on <a href="https://www.youtube.com/@MobilityUCLA" target="_blank" rel="noopener noreferrer">YouTube</a>, with speaker permission</span></li>
+              <li class="c-gold"><span class="fact-icon"><i class="fas fa-hourglass-half" aria-hidden="true"></i></span><span><strong>Tentative:</strong> speaker order and room follow once CVPR confirms the date</span></li>
+            </ul>
       </div>
     </section>
 
@@ -1226,83 +1561,89 @@
             <div class="eyebrow">Academic and industry perspectives</div>
             <h2 class="section-title">Invited speakers</h2>
           </div>
-          <p class="section-lead">
-            Leaders in 3D vision, world models, robot learning, foundation models, benchmarks, and production autonomy. Confirmed speakers are listed first; invited speakers have not yet confirmed. The final lineup will be announced on this page.
-          </p>
+          <ul class="chip-list">
+            <li class="chip c-blue is-solid"><i class="fas fa-check-circle" aria-hidden="true"></i><span>Confirmed, listed first</span></li>
+            <li class="chip c-gold"><i class="fas fa-hourglass-half" aria-hidden="true"></i><span>Invited, not yet confirmed</span></li>
+            <li class="chip c-teal"><i class="fas fa-bullhorn" aria-hidden="true"></i><span>Final lineup announced here</span></li>
+          </ul>
         </div>
 
         <div class="people-grid">
           <a class="person-card" href="https://profiles.stanford.edu/marco-pavone" target="_blank" rel="noopener noreferrer">
             <div class="person-avatar"><span>MP</span><img src="static/img/marco_pavone.png" alt="Portrait of Marco Pavone" loading="lazy"></div>
-            <div><p class="person-name">Marco Pavone</p><p class="person-affiliation">Stanford University and NVIDIA</p><span class="invited-tag confirmed-tag">Confirmed speaker</span></div>
+            <div><p class="person-name">Marco Pavone</p><p class="person-affiliation">Stanford University and NVIDIA</p><span class="invited-tag confirmed-tag"><i class="fas fa-check-circle" aria-hidden="true"></i> Confirmed</span></div>
           </a>
           <a class="person-card" href="https://scholar.google.com/citations?user=T04c3fwAAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer">
             <div class="person-avatar"><span>DA</span><img src="https://scholar.googleusercontent.com/citations?view_op=view_photo&amp;user=T04c3fwAAAAJ&amp;citpid=8" alt="Portrait of Dragomir Anguelov" loading="lazy"></div>
-            <div><p class="person-name">Dragomir Anguelov</p><p class="person-affiliation">Waymo</p><span class="invited-tag confirmed-tag">Confirmed speaker</span></div>
+            <div><p class="person-name">Dragomir Anguelov</p><p class="person-affiliation">Waymo</p><span class="invited-tag confirmed-tag"><i class="fas fa-check-circle" aria-hidden="true"></i> Confirmed</span></div>
           </a>
           <a class="person-card" href="https://www.utn.de/person/prof-dr-wolfram-burgard-2/" target="_blank" rel="noopener noreferrer">
             <div class="person-avatar"><span>WB</span><img src="static/img/wolfram_burgard.jpg" alt="Portrait of Wolfram Burgard" loading="lazy"></div>
-            <div><p class="person-name">Wolfram Burgard</p><p class="person-affiliation">University of Technology Nuremberg</p><span class="invited-tag confirmed-tag">Confirmed speaker</span></div>
+            <div><p class="person-name">Wolfram Burgard</p><p class="person-affiliation">University of Technology Nuremberg</p><span class="invited-tag confirmed-tag"><i class="fas fa-check-circle" aria-hidden="true"></i> Confirmed</span></div>
           </a>
           <a class="person-card" href="https://scholar.google.com/citations?hl=en&amp;user=6POeyBoAAAAJ" target="_blank" rel="noopener noreferrer">
             <div class="person-avatar"><span>MT</span><img src="static/img/mingxing_tan.png" alt="Portrait of Mingxing Tan" loading="lazy"></div>
-            <div><p class="person-name">Mingxing Tan</p><p class="person-affiliation">Waymo</p><span class="invited-tag confirmed-tag">Confirmed speaker</span></div>
+            <div><p class="person-name">Mingxing Tan</p><p class="person-affiliation">Waymo</p><span class="invited-tag confirmed-tag"><i class="fas fa-check-circle" aria-hidden="true"></i> Confirmed</span></div>
           </a>
           <a class="person-card" href="https://boleizhou.github.io/" target="_blank" rel="noopener noreferrer">
             <div class="person-avatar"><span>BZ</span><img src="https://compmed.ucla.edu/sites/default/files/styles/img_fluid/public/2023-07/Bolei%20Zhou%20%281%29.jpeg?itok=zaktZ7t9" alt="Portrait of Bolei Zhou" loading="lazy"></div>
-            <div><p class="person-name">Bolei Zhou</p><p class="person-affiliation">UCLA</p><span class="invited-tag confirmed-tag">Confirmed speaker</span></div>
+            <div><p class="person-name">Bolei Zhou</p><p class="person-affiliation">UCLA</p><span class="invited-tag confirmed-tag"><i class="fas fa-check-circle" aria-hidden="true"></i> Confirmed</span></div>
           </a>
           <a class="person-card" href="https://cseweb.ucsd.edu/~mkchandraker/" target="_blank" rel="noopener noreferrer">
             <div class="person-avatar"><span>MC</span><img src="http://fg2023.ieee-biometrics.org/assets/images/organizers/cropped-manmohan-chandraker.jpeg" alt="Portrait of Manmohan Chandraker" loading="lazy"></div>
-            <div><p class="person-name">Manmohan Chandraker</p><p class="person-affiliation">UC San Diego</p><span class="invited-tag confirmed-tag">Confirmed speaker</span></div>
+            <div><p class="person-name">Manmohan Chandraker</p><p class="person-affiliation">UC San Diego</p><span class="invited-tag confirmed-tag"><i class="fas fa-check-circle" aria-hidden="true"></i> Confirmed</span></div>
           </a>
           <a class="person-card" href="https://research.nvidia.com/labs/dvl/author/laura-leal-taixe/" target="_blank" rel="noopener noreferrer">
             <div class="person-avatar"><span>LL</span><img src="static/img/laura_leal_taixe.jpg" alt="Portrait of Laura Leal-Taixé" loading="lazy"></div>
-            <div><p class="person-name">Laura Leal-Taixé</p><p class="person-affiliation">NVIDIA</p><span class="invited-tag confirmed-tag">Confirmed speaker</span></div>
+            <div><p class="person-name">Laura Leal-Taixé</p><p class="person-affiliation">NVIDIA</p><span class="invited-tag confirmed-tag"><i class="fas fa-check-circle" aria-hidden="true"></i> Confirmed</span></div>
           </a>
           <a class="person-card" href="https://mobility-lab.seas.ucla.edu/about/" target="_blank" rel="noopener noreferrer">
             <div class="person-avatar"><span>JM</span><img src="static/img/jiaqi_ma.jpg" alt="Portrait of Jiaqi Ma" loading="lazy"></div>
-            <div><p class="person-name">Jiaqi Ma</p><p class="person-affiliation">UCLA</p><span class="invited-tag confirmed-tag">Confirmed speaker</span></div>
+            <div><p class="person-name">Jiaqi Ma</p><p class="person-affiliation">UCLA</p><span class="invited-tag confirmed-tag"><i class="fas fa-check-circle" aria-hidden="true"></i> Confirmed</span></div>
           </a>
           <a class="person-card" href="https://cordeliaschmid.github.io/" target="_blank" rel="noopener noreferrer">
             <div class="person-avatar"><span>CS</span><img src="https://awards.acm.org/binaries/content/gallery/acm/awards/photo/s/schmid_3213623" alt="Portrait of Cordelia Schmid" loading="lazy"></div>
-            <div><p class="person-name">Cordelia Schmid</p><p class="person-affiliation">Inria</p><span class="invited-tag confirmed-tag">Confirmed speaker</span></div>
+            <div><p class="person-name">Cordelia Schmid</p><p class="person-affiliation">Inria</p><span class="invited-tag confirmed-tag"><i class="fas fa-check-circle" aria-hidden="true"></i> Confirmed</span></div>
           </a>
           <a class="person-card" href="https://scholar.google.com/citations?hl=en&amp;user=aM3i_9oAAAAJ" target="_blank" rel="noopener noreferrer">
             <div class="person-avatar"><span>NR</span><img src="static/images/nicholas_roy.jpeg" alt="Portrait of Nicholas Roy" loading="lazy"></div>
-            <div><p class="person-name">Nicholas Roy</p><p class="person-affiliation">MIT and Zoox</p><span class="invited-tag confirmed-tag">Confirmed speaker</span></div>
+            <div><p class="person-name">Nicholas Roy</p><p class="person-affiliation">MIT and Zoox</p><span class="invited-tag confirmed-tag"><i class="fas fa-check-circle" aria-hidden="true"></i> Confirmed</span></div>
           </a>
           <a class="person-card" href="https://profiles.stanford.edu/boris-ivanovic" target="_blank" rel="noopener noreferrer">
             <div class="person-avatar"><span>BI</span><img src="https://www.borisivanovic.com/img/profile.jpg" alt="Portrait of Boris Ivanovic" loading="lazy"></div>
-            <div><p class="person-name">Boris Ivanovic</p><p class="person-affiliation">Stanford University and NVIDIA</p><span class="invited-tag confirmed-tag">Confirmed speaker</span></div>
+            <div><p class="person-name">Boris Ivanovic</p><p class="person-affiliation">Stanford University and NVIDIA</p><span class="invited-tag confirmed-tag"><i class="fas fa-check-circle" aria-hidden="true"></i> Confirmed</span></div>
           </a>
           <a class="person-card" href="https://www.philduan.com/" target="_blank" rel="noopener noreferrer">
             <div class="person-avatar"><span>PD</span><img src="https://images.squarespace-cdn.com/content/v1/6511a53838c0f658bdc53e19/213f49e0-b606-4d8b-b6c6-25823a5d7369/PhilDuan.jpg?format=1500w" alt="Portrait of Phil Duan" loading="lazy"></div>
-            <div><p class="person-name">Phil Duan</p><p class="person-affiliation">Tesla</p><span class="invited-tag confirmed-tag">Confirmed speaker</span></div>
+            <div><p class="person-name">Phil Duan</p><p class="person-affiliation">Tesla</p><span class="invited-tag confirmed-tag"><i class="fas fa-check-circle" aria-hidden="true"></i> Confirmed</span></div>
           </a>
           <a class="person-card" href="https://sites.google.com/view/elahe-arani" target="_blank" rel="noopener noreferrer">
             <div class="person-avatar"><span>EA</span><img src="static/img/elahe_arani.jpg" alt="Portrait of Elahe Arani" loading="lazy"></div>
-            <div><p class="person-name">Elahe Arani</p><p class="person-affiliation">Director of AI Research, Wayve</p><span class="invited-tag confirmed-tag">Confirmed speaker</span></div>
+            <div><p class="person-name">Elahe Arani</p><p class="person-affiliation">Director of AI Research, Wayve</p><span class="invited-tag confirmed-tag"><i class="fas fa-check-circle" aria-hidden="true"></i> Confirmed</span></div>
+          </a>
+          <a class="person-card" href="https://www.linkedin.com/in/bat-el-shlomo-eyal-81376531/" target="_blank" rel="noopener noreferrer">
+            <div class="person-avatar"><span>BS</span><img src="static/img/bat_el_shlomo_eyal.jpg" alt="Portrait of Bat El Shlomo Eyal" loading="lazy"></div>
+            <div><p class="person-name">Bat El Shlomo Eyal</p><p class="person-affiliation">Zoox</p><span class="invited-tag confirmed-tag"><i class="fas fa-check-circle" aria-hidden="true"></i> Confirmed</span></div>
           </a>
           <a class="person-card" href="https://cvg.cit.tum.de/members/cremers" target="_blank" rel="noopener noreferrer">
             <div class="person-avatar"><span>DC</span><img src="static/img/daniel_cremers.png" alt="Portrait of Daniel Cremers" loading="lazy"></div>
-            <div><p class="person-name">Daniel Cremers</p><p class="person-affiliation">Technical University of Munich</p><span class="invited-tag">Invited speaker</span></div>
+            <div><p class="person-name">Daniel Cremers</p><p class="person-affiliation">Technical University of Munich</p><span class="invited-tag pending-tag"><i class="fas fa-hourglass-half" aria-hidden="true"></i> Invited</span></div>
           </a>
           <a class="person-card" href="https://www.cs.toronto.edu/~urtasun/" target="_blank" rel="noopener noreferrer">
             <div class="person-avatar"><span>RU</span><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRxTYYKXnSmIMLPt9_Df9P9R0Z-kLtElyHdCZ5y268XtO_8dLgJX-EwNvRXLKfc_jJJ07DT3_pyblVttJAjY8rfgC2-CHoLfNIZ4oV7ig&amp;s=10" alt="Portrait of Raquel Urtasun" loading="lazy"></div>
-            <div><p class="person-name">Raquel Urtasun</p><p class="person-affiliation">Waabi and University of Toronto</p><span class="invited-tag">Invited speaker</span></div>
+            <div><p class="person-name">Raquel Urtasun</p><p class="person-affiliation">Waabi and University of Toronto</p><span class="invited-tag pending-tag"><i class="fas fa-hourglass-half" aria-hidden="true"></i> Invited</span></div>
           </a>
           <a class="person-card" href="https://www.cs.toronto.edu/~fidler/" target="_blank" rel="noopener noreferrer">
             <div class="person-avatar"><span>SF</span><img src="static/img/sanja_fidler.jpeg" alt="Portrait of Sanja Fidler" loading="lazy"></div>
-            <div><p class="person-name">Sanja Fidler</p><p class="person-affiliation">Veeda AI and University of Toronto</p><span class="invited-tag">Invited speaker</span></div>
+            <div><p class="person-name">Sanja Fidler</p><p class="person-affiliation">Veeda AI and University of Toronto</p><span class="invited-tag pending-tag"><i class="fas fa-hourglass-half" aria-hidden="true"></i> Invited</span></div>
           </a>
           <a class="person-card" href="https://people.eecs.berkeley.edu/~trevor/" target="_blank" rel="noopener noreferrer">
             <div class="person-avatar"><span>TD</span><img src="static/img/trevor_darrell.png" alt="Portrait of Trevor Darrell" loading="lazy"></div>
-            <div><p class="person-name">Trevor Darrell</p><p class="person-affiliation">UC Berkeley</p><span class="invited-tag">Invited speaker</span></div>
+            <div><p class="person-name">Trevor Darrell</p><p class="person-affiliation">UC Berkeley</p><span class="invited-tag pending-tag"><i class="fas fa-hourglass-half" aria-hidden="true"></i> Invited</span></div>
           </a>
           <a class="person-card" href="https://www.linkedin.com/in/phlip/" target="_blank" rel="noopener noreferrer">
             <div class="person-avatar"><span>PM</span><img src="https://motional.com/sites/default/files/2026-04/Phil%20Michel.jpeg" alt="Portrait of Phil Michel" loading="lazy"></div>
-            <div><p class="person-name">Phil Michel</p><p class="person-affiliation">Motional</p><span class="invited-tag">Invited speaker</span></div>
+            <div><p class="person-name">Phil Michel</p><p class="person-affiliation">Motional</p><span class="invited-tag pending-tag"><i class="fas fa-hourglass-half" aria-hidden="true"></i> Invited</span></div>
           </a>
         </div>
       </div>
@@ -1315,28 +1656,40 @@
             <div class="eyebrow">Call for papers</div>
             <h2 class="section-title">Archival and non-archival paper tracks</h2>
           </div>
-          <p class="section-lead">
-            Submit full papers to the CVPR 2027 Workshop proceedings, or share extended abstracts and recently published work in the non-archival track. Reviewing on OpenReview is double-blind with at least three reviews per paper.
-          </p>
+          <ul class="chip-list">
+            <li class="chip c-blue"><i class="fas fa-user-secret" aria-hidden="true"></i><span>Double-blind on <b>OpenReview</b></span></li>
+            <li class="chip c-green"><i class="fas fa-clipboard-list" aria-hidden="true"></i><span><b>3+ reviews</b> per paper</span></li>
+            <li class="chip c-teal"><i class="fas fa-images" aria-hidden="true"></i><span>All accepted papers: <b>poster</b></span></li>
+            <li class="chip c-gold"><i class="fas fa-microphone" aria-hidden="true"></i><span><b>6</b> selected as orals</span></li>
+          </ul>
         </div>
 
         <div class="paper-layout">
           <article class="paper-card">
-            <span class="track-label"><i class="fas fa-book" aria-hidden="true"></i>Archival</span>
-            <h3>Full papers</h3>
-            <ul>
-              <li>CVPR 2027 paper style, up to 8 pages excluding references</li>
-              <li>Published in the CVPR 2027 Workshop proceedings (IEEE/CVF)</li>
-              <li>All authors need complete OpenReview profiles</li>
+            <div class="track-box c-blue">
+              <span class="track-label"><i class="fas fa-book" aria-hidden="true"></i>Archival</span>
+              <h3>Full papers</h3>
+              <ul class="fact-list">
+              <li class=""><span class="fact-icon"><i class="fas fa-ruler" aria-hidden="true"></i></span><span><strong>Up to 8 pages</strong>, excluding references</span></li>
+              <li class=""><span class="fact-icon"><i class="fas fa-file-alt" aria-hidden="true"></i></span><span><strong>CVPR 2027</strong> paper style</span></li>
+              <li class=""><span class="fact-icon"><i class="fas fa-book-open" aria-hidden="true"></i></span><span>Published in the <mark>CVPR 2027 Workshop proceedings</mark> (IEEE/CVF)</span></li>
+              <li class=""><span class="fact-icon"><i class="fas fa-user-check" aria-hidden="true"></i></span><span>Complete <strong>OpenReview profiles</strong> for all authors</span></li>
             </ul>
-            <span class="track-label"><i class="fas fa-unlock-alt" aria-hidden="true"></i>Non-archival</span>
-            <h3>Extended abstracts</h3>
-            <ul>
-              <li>Up to 4 pages, or recently published work</li>
-              <li>Posted on the workshop website, not in the proceedings</li>
+            </div>
+            <div class="track-box c-teal">
+              <span class="track-label"><i class="fas fa-unlock-alt" aria-hidden="true"></i>Non-archival</span>
+              <h3>Extended abstracts</h3>
+              <ul class="fact-list">
+              <li class=""><span class="fact-icon"><i class="fas fa-ruler" aria-hidden="true"></i></span><span><strong>Up to 4 pages</strong>, or recently published work</span></li>
+              <li class=""><span class="fact-icon"><i class="fas fa-globe" aria-hidden="true"></i></span><span>Posted on the <mark>workshop website</mark>, not in the proceedings</span></li>
             </ul>
-            <p>All accepted papers are presented as posters; six papers are selected for oral presentations. Authors of accepted papers will be invited to extend their work to journal length and submit it to a special issue organized by the DriveX organizers.</p>
-            <span class="coming-button" aria-disabled="true"><i class="fas fa-hourglass-half" aria-hidden="true"></i>OpenReview link and detailed instructions coming soon</span>
+            </div>
+            <div class="track-box c-gold">
+              <ul class="fact-list">
+              <li class=""><span class="fact-icon"><i class="fas fa-rocket" aria-hidden="true"></i></span><span><strong>Journal special issue:</strong> accepted authors are invited to submit extended versions</span></li>
+            </ul>
+            </div>
+            <span class="coming-button" aria-disabled="true"><i class="fas fa-hourglass-half" aria-hidden="true"></i>OpenReview link and instructions coming soon</span>
           </article>
 
           <aside class="dates-card" aria-label="Paper track dates">
@@ -1344,14 +1697,14 @@
             <h3>Archival track</h3>
             <dl class="date-list">
               <div class="date-row"><dt>Jan. 15</dt><dd>Submission opens</dd></div>
-              <div class="date-row"><dt>Mar. 1</dt><dd>Submission deadline</dd></div>
+              <div class="date-row is-deadline"><dt>Mar. 1</dt><dd>Submission deadline</dd></div>
               <div class="date-row"><dt>Mar. 19</dt><dd>Author notification</dd></div>
               <div class="date-row"><dt>Mar. 29</dt><dd>Author metadata (CVPR)</dd></div>
               <div class="date-row"><dt>Apr. 23</dt><dd>Camera-ready (CVPR)</dd></div>
             </dl>
             <h3>Non-archival track</h3>
             <dl class="date-list">
-              <div class="date-row"><dt>Apr. 16</dt><dd>Submission deadline</dd></div>
+              <div class="date-row is-deadline"><dt>Apr. 16</dt><dd>Submission deadline</dd></div>
               <div class="date-row"><dt>May 7</dt><dd>Author notification</dd></div>
               <div class="date-row"><dt>May 21</dt><dd>Final version</dd></div>
               <div class="date-row"><dt>Jun. 20/21</dt><dd>Workshop at CVPR 2027</dd></div>
@@ -1363,7 +1716,12 @@
           <div class="award-icon"><i class="fas fa-trophy" aria-hidden="true"></i></div>
           <div>
             <h3>Three paper awards</h3>
-            <p>Best Paper, Best Paper Runner-Up, and Best Industry Paper, nominated by the area chairs and presented in the closing session.</p>
+            <ul class="award-list">
+              <li><i class="fas fa-trophy" aria-hidden="true"></i>Best Paper</li>
+              <li><i class="fas fa-medal" aria-hidden="true"></i>Best Paper Runner-Up</li>
+              <li><i class="fas fa-industry" aria-hidden="true"></i>Best Industry Paper</li>
+            </ul>
+            <p>Nominated by area chairs · presented in the closing session</p>
           </div>
         </div>
 
@@ -1402,9 +1760,14 @@
             <div class="eyebrow">Benchmark program</div>
             <h2 class="section-title">DriveX Grand Challenge: eight tracks</h2>
           </div>
-          <p class="section-lead">
-            The tracks cover the stack from cooperative perception to reasoning, simulation, and closed-loop planning. Each track runs on a public Codabench leaderboard with a validation and a held-out test phase.
-          </p>
+          <ul class="chip-list">
+            <li class="chip c-blue"><i class="fas fa-eye" aria-hidden="true"></i><span>Perception</span></li>
+            <li class="chip c-violet"><i class="fas fa-brain" aria-hidden="true"></i><span>Reasoning</span></li>
+            <li class="chip c-teal"><i class="fas fa-cubes" aria-hidden="true"></i><span>Simulation</span></li>
+            <li class="chip c-green"><i class="fas fa-route" aria-hidden="true"></i><span>Closed-loop planning</span></li>
+            <li class="chip c-gold"><i class="fas fa-chart-line" aria-hidden="true"></i><span>Public <b>Codabench</b> leaderboards</span></li>
+            <li class="chip c-rose"><i class="fas fa-lock" aria-hidden="true"></i><span>Validation + <b>held-out test</b></span></li>
+          </ul>
         </div>
 
         <div class="table-shell">
@@ -1430,12 +1793,13 @@
           <article class="paper-card">
             <span class="track-label"><i class="fas fa-award" aria-hidden="true"></i>Awards</span>
             <h3>Certificates and prizes</h3>
-            <p>Winners receive challenge awards provided by our sponsors, including a certificate and a monetary prize, and present their solutions in the challenge session. All finalists are invited to the poster sessions.</p>
-            <ul>
-              <li>All datasets are publicly available with dev kits and baselines</li>
-              <li>Prize eligibility requires a technical report and public code</li>
-              <li>Teams must disclose external data and pre-trained models</li>
-              <li>Participants are not required to cite papers beyond the dataset they use</li>
+            <ul class="fact-list">
+              <li class="c-gold"><span class="fact-icon"><i class="fas fa-award" aria-hidden="true"></i></span><span><strong>Winners:</strong> <mark>certificate + monetary prize</mark> from our sponsors, and a talk</span></li>
+              <li class="c-teal"><span class="fact-icon"><i class="fas fa-images" aria-hidden="true"></i></span><span><strong>Finalists:</strong> invited to the poster sessions</span></li>
+              <li class="c-blue"><span class="fact-icon"><i class="fas fa-database" aria-hidden="true"></i></span><span><strong>Data:</strong> public, with dev kits and baselines</span></li>
+              <li class="c-green"><span class="fact-icon"><i class="fas fa-code" aria-hidden="true"></i></span><span><strong>For prizes:</strong> <span class="u">technical report + public code</span></span></li>
+              <li class="c-rose"><span class="fact-icon"><i class="fas fa-exclamation-triangle" aria-hidden="true"></i></span><span><strong>Disclose</strong> external data and pre-trained models</span></li>
+              <li class="c-violet"><span class="fact-icon"><i class="fas fa-quote-right" aria-hidden="true"></i></span><span><strong>Cite</strong> only the dataset you use</span></li>
             </ul>
           </article>
           <aside class="dates-card" aria-label="Challenge dates">
@@ -1445,7 +1809,7 @@
               <div class="date-row"><dt>Jan. 15</dt><dd>Challenge start: rules and dev kits</dd></div>
               <div class="date-row"><dt>Feb. 1</dt><dd>Baselines and validation phase</dd></div>
               <div class="date-row"><dt>Apr. 15</dt><dd>Test phase opens</dd></div>
-              <div class="date-row"><dt>May 15</dt><dd>Submission deadline</dd></div>
+              <div class="date-row is-deadline"><dt>May 15</dt><dd>Submission deadline</dd></div>
               <div class="date-row"><dt>May 22</dt><dd>Technical reports due</dd></div>
               <div class="date-row"><dt>Jun. 1</dt><dd>Decisions to participants</dd></div>
             </dl>
@@ -1461,9 +1825,11 @@
             <div class="eyebrow">Organizing team</div>
             <h2 class="section-title">Academia and industry, working together</h2>
           </div>
-          <p class="section-lead">
-            36 organizers from 14 universities and 10 companies span computer vision, robotics, machine learning, intelligent transportation, and production autonomy.
-          </p>
+          <ul class="chip-list">
+            <li class="chip c-blue"><i class="fas fa-users" aria-hidden="true"></i><span><b>35</b> organizers</span></li>
+            <li class="chip c-teal"><i class="fas fa-university" aria-hidden="true"></i><span><b>14</b> universities</span></li>
+            <li class="chip c-gold"><i class="fas fa-industry" aria-hidden="true"></i><span><b>10</b> companies</span></li>
+          </ul>
         </div>
 
         <div class="leadership-grid">
@@ -1618,7 +1984,12 @@
             <div class="eyebrow">Workshop series</div>
             <h2 class="section-title">Previous DriveX editions</h2>
           </div>
-          <p class="section-lead">Explore programs, talks, papers, and community resources from previous DriveX workshops.</p>
+          <ul class="chip-list">
+            <li class="chip c-blue"><i class="fas fa-calendar-alt" aria-hidden="true"></i><span>Programs</span></li>
+            <li class="chip c-rose"><i class="fas fa-video" aria-hidden="true"></i><span>Talks</span></li>
+            <li class="chip c-green"><i class="fas fa-file-alt" aria-hidden="true"></i><span>Papers</span></li>
+            <li class="chip c-gold"><i class="fas fa-users" aria-hidden="true"></i><span>Community</span></li>
+          </ul>
         </div>
 
         <div class="edition-grid">
@@ -1651,6 +2022,7 @@
   </footer>
 
   <script defer src="static/js/fontawesome.all.min.js"></script>
+  <script defer src="static/js/dot-grid.js"></script>
   <script>
     document.addEventListener("DOMContentLoaded", function () {
       const burger = document.querySelector(".navbar-burger");
